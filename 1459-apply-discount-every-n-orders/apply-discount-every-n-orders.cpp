@@ -19,7 +19,6 @@ public:
         }
         if(cnt%n==0){
             amt = amt*((100.00-discount)/100);
-            return amt;
         }
         return amt;
     }
