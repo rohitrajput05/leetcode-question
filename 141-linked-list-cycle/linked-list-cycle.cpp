@@ -15,7 +15,6 @@ public:
         ListNode* slow = head;
         ListNode* fast = head;
         fast = fast->next->next;
-        if(slow == fast) return true;
         while(fast != nullptr && fast->next != nullptr){
             slow = slow->next;
             fast = fast->next->next;
