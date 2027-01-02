@@ -10,29 +10,30 @@
  */
 class Solution {
 public:
+    ListNode* lastNode(ListNode* head, int n){
+        int cnt = 1;
+        ListNode* temp = head;
+        while(cnt!=n){
+            cnt++;
+            temp = temp->next;
+        }
+        return temp;
+    }
     ListNode* rotateRight(ListNode* head, int k) {
         if(head == nullptr || head->next == nullptr){
             return head;
         }
-        int n = 0;  //length of ll
-        ListNode* temp = head;
-        while(temp!=nullptr){
-            temp = temp->next;
-            n++;
-        }
-        ListNode* current = head;
-        ListNode* prev = nullptr;
-        while(k%n!=0){
-            while(current->next!=nullptr){
-                prev = current;
-                current = current->next;
-            }
-            current->next = head;
-            prev->next = nullptr;
-            head = current;
-            prev = nullptr;
-            k--;
-        }
-        return head;
+       int len = 1;
+       ListNode* tail = head;
+       while(tail->next!=nullptr){
+        len++;
+        tail = tail->next;
+       }
+       if(k%len==0) return head;
+       tail->next = head;
+       ListNode* newLastNode = lastNode(head, len-k%len);
+       head = newLastNode->next;
+       newLastNode->next = nullptr;
+       return head;
     }
 };
